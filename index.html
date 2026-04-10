@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mãos que Transformam - Campanhas de Impacto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2.5rem;
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+        }
+        .carousel-overlay {
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.95), transparent);
+        }
+
+        /* Estilo para as imagens do carrossel para garantir que cubram o espaço */
+        .carousel-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .campaign-card {
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .campaign-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hero-shape {
+            position: absolute;
+            z-index: -1;
+            filter: blur(80px);
+            border-radius: 50%;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: slideUp 0.5s ease-out; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .checkout-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .checkout-input:focus {
+            border-color: #2563eb;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .amount-btn.selected {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            color: #2563eb;
+        }
+        
+        /* Placeholder para imagens não encontradas */
+        img:not([src]), img[src=""] {
+            background: #e2e8f0;
+            position: relative;
+        }
+        img:not([src])::after, img[src=""]::after {
+            content: "Inserir imagem aqui";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            font-size: 10px;
+            font-weight: 800;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <!-- Navegação -->
+    <nav class="fixed top-0 w-full z-[100] glass-header border-b border-slate-100/50">
+        <div class="container mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="bg-blue-600 w-9 h-9 rounded-xl flex items-center justify-center rotate-3 group hover:rotate-0 transition-transform">
+                    <i class="fas fa-heart text-white text-sm"></i>
+                </div>
+                <span class="text-xl font-800 tracking-tight text-slate-900">Mãos que <span class="text-blue-600">Transformam</span></span>
+            </div>
+            
+            <div class="hidden lg:flex items-center space-x-10 text-sm font-bold text-slate-500">
+                <a href="#campanhas" class="hover:text-blue-600 transition">Campanhas</a>
+                <a href="voluntario.html" class="hover:text-blue-600 transition flex items-center gap-2">
+                    <i class="fas fa-hands-helping"></i> Seja Voluntário
+                </a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button onclick="smoothScrollTo('doar')" class="bg-blue-600 text-white px-7 py-3 rounded-full text-sm font-800 hover:bg-blue-700 transition shadow-xl shadow-blue-100">
+                    DOAR AGORA
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-40 pb-12 px-6 overflow-hidden">
+        <div class="hero-shape bg-blue-100 w-[500px] h-[500px] -top-20 -right-20 opacity-40"></div>
+        <div class="hero-shape bg-red-100 w-[400px] h-[400px] -bottom-20 -left-20 opacity-40"></div>
+        
+        <div class="container mx-auto max-w-5xl text-center">
+            <h1 class="text-5xl md:text-7xl font-800 tracking-tight mb-8 leading-[1.1]">
+                Um olhar de <span class="text-blue-600">esperança</span> para todos.
+            </h1>
+            <p class="text-slate-500 text-lg md:text-2xl mb-12 max-w-3xl mx-auto leading-relaxed font-medium">
+                Sua generosidade ampara quem não tem teto, quem não tem voz e quem precisa de uma oportunidade.
+            </p>
+        </div>
+    </section>
+
+    <!-- Carrossel de Impacto -->
+    <section class="px-6 pb-24">
+        <div class="container mx-auto max-w-6xl">
+            <div class="carousel-container shadow-2xl">
+                <div class="carousel-track" id="carouselTrack">
+                    
+                    <!-- Slide 1: Moradores de Rua -->
+                    <div class="carousel-slide h-[450px] md:h-[550px] bg-slate-900">
+                        <!-- [ IMAGEM AQUI: Baixe uma foto de voluntários ajudando pessoas na rua e coloque o nome no src abaixo ] -->
+                        <img src="https://images.unsplash.com/photo-1761666507437-9fb5a6ef7b0a?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Ação Social Rua" class="carousel-img">
+                        
+                        <div class="carousel-overlay absolute inset-0 flex flex-col justify-end p-8 md:p-16 text-white">
+                            <span class="bg-red-600 self-start px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4">Acolhimento Noturno</span>
+                            <h2 class="text-3xl md:text-5xl font-800 mb-2">Aquecendo Vidas</h2>
+                            <p class="text-slate-200 max-w-lg text-sm md:text-base">Nossas rondas noturnas levam alimento, agasalhos e humanidade para quem enfrenta o frio das ruas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Crianças -->
+                    <div class="carousel-slide h-[450px] md:h-[550px] bg-slate-800">
+                        <!-- [ IMAGEM AQUI: Baixe uma foto de crianças felizes estudando e coloque o nome no src abaixo ] -->
+                        <img src="https://images.unsplash.com/photo-1574758324765-a29c77fb9c91?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Projeto Educativo" class="carousel-img">
+
+                        <div class="carousel-overlay absolute inset-0 flex flex-col justify-end p-8 md:p-16 text-white">
+                            <span class="bg-blue-600 self-start px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4">Educação e Futuro</span>
+                            <h2 class="text-3xl md:text-5xl font-800 mb-2">Transformando Sorrisos</h2>
+                            <p class="text-slate-200 max-w-lg text-sm md:text-base">Projetos pedagógicos que devolvem o direito de sonhar para crianças em vulnerabilidade.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Meio Ambiente -->
+                    <div class="carousel-slide h-[450px] md:h-[550px] bg-emerald-900">
+                        <!-- [ IMAGEM AQUI: Baixe uma foto de natureza ou reflorestamento e coloque o nome no src abaixo ] -->
+                        <img src="https://images.unsplash.com/photo-1774865847207-27958c469a64?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Meio Ambiente" class="carousel-img">
+
+                        <div class="carousel-overlay absolute inset-0 flex flex-col justify-end p-8 md:p-16 text-white">
+                            <span class="bg-emerald-600 self-start px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4">Sustentabilidade</span>
+                            <h2 class="text-3xl md:text-5xl font-800 mb-2">Futuro Verde</h2>
+                            <p class="text-slate-200 max-w-lg text-sm md:text-base">Recuperando áreas degradadas e educando a próxima geração sobre o planeta.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="moveCarousel(-1)" class="absolute left-6 top-1/2 -translate-y-1/2 bg-white/10 backdrop-blur-md hover:bg-white/30 text-white w-12 h-12 rounded-full flex items-center justify-center transition">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button onclick="moveCarousel(1)" class="absolute right-6 top-1/2 -translate-y-1/2 bg-white/10 backdrop-blur-md hover:bg-white/30 text-white w-12 h-12 rounded-full flex items-center justify-center transition">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <div class="absolute bottom-8 left-0 right-0 flex justify-center space-x-2" id="carouselDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campanhas Ativas -->
+    <section id="campanhas" class="py-24 px-6 bg-slate-50/50">
+        <div class="container mx-auto max-w-6xl">
+            <div class="mb-16">
+                <h2 class="text-blue-600 font-black uppercase tracking-widest text-xs mb-3">Impacto Direto</h2>
+                <h3 class="text-4xl font-800 text-slate-900">Campanhas Urgentes</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card: Moradores de Rua -->
+                <div class="campaign-card bg-white rounded-[2.5rem] p-4 border border-slate-100 shadow-sm flex flex-col h-full">
+                    <div class="h-52 bg-red-50 rounded-[2rem] flex items-center justify-center overflow-hidden relative mb-6">
+                        <!-- [ IMAGEM AQUI: Foto de cobertores ou kits de higiene ] -->
+                        <img src="https://images.unsplash.com/photo-1634024319238-3f7c736255bc?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Kit Higiene" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white/80 backdrop-blur px-3 py-1.5 rounded-xl text-[9px] font-black text-red-600 uppercase tracking-widest">Moradores de Rua</div>
+                    </div>
+                    <div class="px-4 pb-4 flex-grow flex flex-col">
+                        <h4 class="text-lg font-800 text-slate-900 mb-3">Noite Segura: Ronda e Higiene</h4>
+                        <p class="text-slate-500 text-xs mb-6">Kits de higiene, banho solidário e cobertores para quem vive exposto aos perigos da rua.</p>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-center text-[10px] font-bold mb-2">
+                                <span class="text-slate-400">Meta: R$ 18.000</span>
+                                <span class="text-red-600">64%</span>
+                            </div>
+                            <div class="progress-bar mb-6"><div class="progress-fill bg-red-600" style="width: 64%;"></div></div>
+                            <button onclick="selectCauseAndScroll('moradores')" class="w-full py-3 bg-red-600 text-white rounded-xl font-800 text-xs hover:bg-red-700 transition">Contribuir</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Alimentação -->
+                <div class="campaign-card bg-white rounded-[2.5rem] p-4 border border-slate-100 shadow-sm flex flex-col h-full">
+                    <div class="h-52 bg-blue-50 rounded-[2rem] flex items-center justify-center overflow-hidden relative mb-6">
+                        <!-- [ IMAGEM AQUI: Foto de cesta básica ou alimentos ] -->
+                        <img src="https://images.unsplash.com/photo-1726561814480-29deb5a63ca6?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cestas Básicas" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white/80 backdrop-blur px-3 py-1.5 rounded-xl text-[9px] font-black text-blue-600 uppercase tracking-widest">Alimentação</div>
+                    </div>
+                    <div class="px-4 pb-4 flex-grow flex flex-col">
+                        <h4 class="text-lg font-800 text-slate-900 mb-3">Mesa Farta: Combate à Fome</h4>
+                        <p class="text-slate-500 text-xs mb-6">Distribuição de cestas básicas mensais para famílias cadastradas em extrema pobreza.</p>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-center text-[10px] font-bold mb-2">
+                                <span class="text-slate-400">Meta: R$ 25.000</span>
+                                <span class="text-blue-600">72%</span>
+                            </div>
+                            <div class="progress-bar mb-6"><div class="progress-fill bg-blue-600" style="width: 72%"></div></div>
+                            <button onclick="selectCauseAndScroll('alimentacao')" class="w-full py-3 bg-blue-600 text-white rounded-xl font-800 text-xs hover:bg-blue-700 transition">Contribuir</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Educação -->
+                <div class="campaign-card bg-white rounded-[2.5rem] p-4 border border-slate-100 shadow-sm flex flex-col h-full">
+                    <div class="h-52 bg-orange-50 rounded-[2rem] flex items-center justify-center overflow-hidden relative mb-6">
+                        <!-- [ IMAGEM AQUI: Foto de material escolar colorido ] -->
+                        <img src="https://images.unsplash.com/photo-1654931800100-2ecf6eee7c64?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Material Escolar" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white/80 backdrop-blur px-3 py-1.5 rounded-xl text-[9px] font-black text-orange-600 uppercase tracking-widest">Educação</div>
+                    </div>
+                    <div class="px-4 pb-4 flex-grow flex flex-col">
+                        <h4 class="text-lg font-800 text-slate-900 mb-3">Mochila Cheia: Educação</h4>
+                        <p class="text-slate-500 text-xs mb-6">Kits escolares para garantir que crianças vulneráveis não abandonem os estudos.</p>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-center text-[10px] font-bold mb-2">
+                                <span class="text-slate-400">Meta: R$ 15.000</span>
+                                <span class="text-orange-600">45%</span>
+                            </div>
+                            <div class="progress-bar mb-6"><div class="progress-fill bg-orange-500" style="width: 45%;"></div></div>
+                            <button onclick="selectCauseAndScroll('educacao')" class="w-full py-3 bg-orange-500 text-white rounded-xl font-800 text-xs hover:bg-orange-600 transition">Contribuir</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Adicionei placeholders similares nos outros 3 cards para manter o padrão -->
+                
+                <!-- Card: Causa Animal -->
+                <div class="campaign-card bg-white rounded-[2.5rem] p-4 border border-slate-100 shadow-sm flex flex-col h-full">
+                    <div class="h-52 bg-green-50 rounded-[2rem] flex items-center justify-center overflow-hidden relative mb-6">
+                        <!-- [ IMAGEM AQUI: Foto de cachorro ou gato resgatado ] -->
+                        <img src="https://images.unsplash.com/photo-1728982196391-7fc68c49a404?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Resgate Animal" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white/80 backdrop-blur px-3 py-1.5 rounded-xl text-[9px] font-black text-green-600 uppercase tracking-widest">Causa Animal</div>
+                    </div>
+                    <div class="px-4 pb-4 flex-grow flex flex-col">
+                        <h4 class="text-lg font-800 text-slate-900 mb-3">Patas Amigas: Resgate</h4>
+                        <p class="text-slate-500 text-xs mb-6">Tratamento veterinário urgente e ração para animais abandonados.</p>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-center text-[10px] font-bold mb-2">
+                                <span class="text-slate-400">Meta: R$ 20.000</span>
+                                <span class="text-green-600">58%</span>
+                            </div>
+                            <div class="progress-bar mb-6"><div class="progress-fill bg-green-600" style="width: 58%;"></div></div>
+                            <button onclick="selectCauseAndScroll('animal')" class="w-full py-3 bg-green-600 text-white rounded-xl font-800 text-xs hover:bg-green-700 transition">Contribuir</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Meio Ambiente -->
+                <div class="campaign-card bg-white rounded-[2.5rem] p-4 border border-slate-100 shadow-sm flex flex-col h-full">
+                    <div class="h-52 bg-emerald-50 rounded-[2rem] flex items-center justify-center overflow-hidden relative mb-6">
+                        <!-- [ IMAGEM AQUI: Foto de mãos plantando uma muda ] -->
+                        <img src="https://images.unsplash.com/photo-1615671524701-9c3dde8fdaa0?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Plantio" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white/80 backdrop-blur px-3 py-1.5 rounded-xl text-[9px] font-black text-emerald-600 uppercase tracking-widest">Meio Ambiente</div>
+                    </div>
+                    <div class="px-4 pb-4 flex-grow flex flex-col">
+                        <h4 class="text-lg font-800 text-slate-900 mb-3">Planeta Vivo: Natureza</h4>
+                        <p class="text-slate-500 text-xs mb-6">Plantio de mudas e conscientização ambiental em comunidades urbanas.</p>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-center text-[10px] font-bold mb-2">
+                                <span class="text-slate-400">Meta: R$ 12.000</span>
+                                <span class="text-emerald-600">15%</span>
+                            </div>
+                            <div class="progress-bar mb-6"><div class="progress-fill bg-emerald-600" style="width: 15%;"></div></div>
+                            <button onclick="selectCauseAndScroll('meioambiente')" class="w-full py-3 bg-emerald-600 text-white rounded-xl font-800 text-xs hover:bg-emerald-700 transition">Contribuir</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Social -->
+                <div class="campaign-card bg-white rounded-[2.5rem] p-4 border border-slate-100 shadow-sm flex flex-col h-full">
+                    <div class="h-52 bg-purple-50 rounded-[2rem] flex items-center justify-center overflow-hidden relative mb-6">
+                        <!-- [ IMAGEM AQUI: Foto de atendimento social ou aperto de mãos ] -->
+                        <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Apoio Social" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white/80 backdrop-blur px-3 py-1.5 rounded-xl text-[9px] font-black text-purple-600 uppercase tracking-widest">Apoio Social</div>
+                    </div>
+                    <div class="px-4 pb-4 flex-grow flex flex-col">
+                        <h4 class="text-lg font-800 text-slate-900 mb-3">Auxílio Dignidade</h4>
+                        <p class="text-slate-500 text-xs mb-6">Suporte financeiro pontual para aluguel social e documentos de famílias em crise.</p>
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-center text-[10px] font-bold mb-2">
+                                <span class="text-slate-400">Meta: R$ 30.000</span>
+                                <span class="text-purple-600">30%</span>
+                            </div>
+                            <div class="progress-bar mb-6"><div class="progress-fill bg-purple-600" style="width: 30%;"></div></div>
+                            <button onclick="selectCauseAndScroll('social')" class="w-full py-3 bg-purple-600 text-white rounded-xl font-800 text-xs hover:bg-purple-700 transition">Contribuir</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Doação -->
+    <section id="doar" class="py-24 px-6 bg-white">
+        <div class="container mx-auto max-w-6xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+                
+                <div class="lg:sticky lg:top-32">
+                    <h3 class="text-4xl font-800 text-slate-900 mb-6">Sua doação salva vidas.</h3>
+                    <p class="text-slate-500 text-lg mb-10">Escolha uma causa e o valor da sua contribuição. O processo é 100% seguro.</p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 text-center">
+                            <i class="fas fa-lock text-blue-600 text-xl mb-3"></i>
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Segurança Bancária</p>
+                        </div>
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 text-center">
+                            <i class="fas fa-history text-blue-600 text-xl mb-3"></i>
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Transparência Total</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-[3rem] p-8 md:p-12 border shadow-sm" id="donationFormContainer">
+                    <div class="mb-10">
+                        <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4 text-center">1. Selecione a Causa</label>
+                        <select id="causeSelect" class="w-full p-5 bg-white border-2 border-slate-200 rounded-2xl font-800 text-slate-700 outline-none focus:border-blue-600 transition appearance-none cursor-pointer">
+                            <option value="moradores">Moradores de Rua (Acolhimento)</option>
+                            <option value="alimentacao">Alimentação (Combate à Fome)</option>
+                            <option value="educacao">Educação (Kits Escolares)</option>
+                            <option value="animal">Causa Animal (Resgates)</option>
+                            <option value="meioambiente">Meio Ambiente (Natureza)</option>
+                            <option value="social">Social (Auxílio Dignidade)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-10 text-center">
+                        <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4 text-center">2. Escolha o Valor</label>
+                        <div class="grid grid-cols-3 gap-3 mb-4">
+                            <button onclick="setAmount(30, this)" class="amount-btn py-5 border-2 bg-white rounded-2xl font-800 transition text-slate-600">R$ 30</button>
+                            <button onclick="setAmount(50, this)" class="amount-btn py-5 border-2 bg-white rounded-2xl font-800 transition text-slate-600">R$ 50</button>
+                            <button onclick="setAmount(100, this)" class="amount-btn py-5 border-2 bg-white rounded-2xl font-800 transition text-slate-600">R$ 100</button>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute left-5 top-1/2 -translate-y-1/2 font-bold text-slate-400">R$</span>
+                            <input type="number" id="custom-amount" oninput="clearAmountButtons()" placeholder="Outro valor" class="w-full pl-12 pr-5 py-5 bg-white border-2 border-slate-200 rounded-2xl font-800 outline-none focus:border-blue-600 text-slate-700">
+                        </div>
+                    </div>
+
+                    <div class="flex bg-white p-1.5 rounded-2xl border mb-10">
+                        <button onclick="toggleType('pix')" id="tab-pix" class="flex-1 py-4 rounded-xl text-xs font-black uppercase transition-all bg-blue-600 text-white">PIX</button>
+                        <button onclick="toggleType('cartao')" id="tab-cartao" class="flex-1 py-4 rounded-xl text-xs font-black uppercase transition-all text-slate-400">Cartão</button>
+                    </div>
+
+                    <!-- PIX -->
+                    <div id="content-pix" class="tab-content active text-center">
+                        <div class="bg-white p-10 rounded-[2rem] border border-slate-200 mb-8">
+                            <i class="fas fa-qrcode text-6xl text-slate-100 mb-6"></i>
+                            <p class="text-xs font-bold text-slate-500 mb-2 uppercase tracking-widest">Chave CNPJ</p>
+                            <div class="bg-slate-50 p-4 rounded-xl font-mono text-sm font-bold text-slate-800 mb-4 select-all">12.345.678/0001-99</div>
+                            <button onclick="copyPix()" class="text-blue-600 text-[10px] font-black uppercase tracking-tighter hover:underline">Copiar Código PIX</button>
+                        </div>
+                        <button onclick="simulatePayment()" class="w-full py-5 bg-blue-600 text-white rounded-2xl font-800 text-lg shadow-xl shadow-blue-100 hover:bg-blue-700 transition">Finalizar Doação</button>
+                    </div>
+
+                    <!-- Cartão -->
+                    <div id="content-cartao" class="tab-content">
+                        <div class="space-y-4 mb-8">
+                            <input type="text" placeholder="Nome no Cartão" class="checkout-input">
+                            <input type="text" placeholder="Número do Cartão" class="checkout-input">
+                            <div class="grid grid-cols-2 gap-4">
+                                <input type="text" placeholder="MM/AA" class="checkout-input">
+                                <input type="text" placeholder="CVV" class="checkout-input">
+                            </div>
+                        </div>
+                        <button onclick="simulatePayment()" class="w-full py-5 bg-blue-600 text-white rounded-2xl font-800 text-lg shadow-xl shadow-blue-100 hover:bg-blue-700 transition">Doar com Segurança</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Sucesso -->
+    <div id="success-modal" class="fixed inset-0 z-[200] flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-sm hidden">
+        <div class="bg-white rounded-[3rem] p-12 max-w-sm w-full text-center shadow-2xl animate-slideUp">
+            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-8 animate-bounce">
+                <i class="fas fa-heart text-3xl"></i>
+            </div>
+            <h2 class="text-3xl font-800 text-slate-900 mb-4">Gratidão!</h2>
+            <p class="text-slate-500 mb-10 leading-relaxed">Sua generosidade faz de nós uma comunidade mais forte. Obrigado por apoiar esta causa.</p>
+            <button onclick="closeModal()" class="w-full py-5 bg-blue-600 text-white rounded-2xl font-800">Concluir</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-20 px-6">
+        <div class="container mx-auto max-w-6xl text-center">
+            <div class="flex items-center justify-center space-x-2 mb-10">
+                <div class="bg-blue-600 w-8 h-8 rounded-xl flex items-center justify-center"><i class="fas fa-heart text-white text-xs"></i></div>
+                <span class="text-xl font-800 tracking-tight">Mãos que Transformam</span>
+            </div>
+            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">© 2024 ONG Mãos que Transformam • Um compromisso com a vida</p>
+        </div>
+    </footer>
+
+    <script>
+        // Funções de Scroll Suave Customizado
+        function smoothScrollTo(elementId) {
+            const target = document.getElementById(elementId);
+            if (!target) return;
+            const offset = 120;
+            const bodyRect = document.body.getBoundingClientRect().top;
+            const elementRect = target.getBoundingClientRect().top;
+            const elementPosition = elementRect - bodyRect;
+            const offsetPosition = elementPosition - offset;
+            window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+        }
+
+        function selectCauseAndScroll(causeValue) {
+            const select = document.getElementById('causeSelect');
+            select.value = causeValue;
+            smoothScrollTo('doar');
+            const form = document.getElementById('donationFormContainer');
+            form.style.boxShadow = '0 0 0 4px rgba(37, 99, 235, 0.2)';
+            setTimeout(() => {
+                form.style.transition = 'box-shadow 0.5s ease';
+                form.style.boxShadow = 'none';
+            }, 1000);
+        }
+
+        // Carrossel
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const track = document.getElementById('carouselTrack');
+        const dotsContainer = document.getElementById('carouselDots');
+
+        slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = `w-2 h-2 rounded-full cursor-pointer transition-all ${i === 0 ? 'bg-white w-6' : 'bg-white/40'}`;
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        });
+
+        function updateCarousel() {
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            const dots = dotsContainer.children;
+            for(let i=0; i < dots.length; i++) {
+                dots[i].className = `w-2 h-2 rounded-full cursor-pointer transition-all ${i === currentSlide ? 'bg-white w-6' : 'bg-white/40'}`;
+            }
+        }
+
+        function moveCarousel(step) {
+            currentSlide = (currentSlide + step + slides.length) % slides.length;
+            updateCarousel();
+        }
+
+        function goToSlide(i) {
+            currentSlide = i;
+            updateCarousel();
+        }
+
+        setInterval(() => moveCarousel(1), 7000);
+
+        // Pagamento
+        function toggleType(type) {
+            const isPix = type === 'pix';
+            document.getElementById('tab-pix').className = `flex-1 py-4 rounded-xl text-xs font-black uppercase transition-all ${isPix ? 'bg-blue-600 text-white shadow-lg' : 'text-slate-400'}`;
+            document.getElementById('tab-cartao').className = `flex-1 py-4 rounded-xl text-xs font-black uppercase transition-all ${!isPix ? 'bg-blue-600 text-white shadow-lg' : 'text-slate-400'}`;
+            document.getElementById('content-pix').classList.toggle('active', isPix);
+            document.getElementById('content-cartao').classList.toggle('active', !isPix);
+        }
+
+        function setAmount(val, btn) {
+            document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            document.getElementById('custom-amount').value = val;
+        }
+
+        function clearAmountButtons() {
+            document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+        }
+
+        function copyPix() {
+            const textArea = document.createElement("textarea");
+            textArea.value = "12.345.678/0001-99";
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+        }
+
+        function simulatePayment() {
+            document.getElementById('success-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
